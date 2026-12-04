@@ -1,0 +1,5 @@
+# raw downloads from Wikidata and Wikipedia; the pipeline fetches them again
+pipeline/cache/
+__pycache__/
+# local editor and assistant settings
+.claude/

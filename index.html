@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Twinned With: a map of sister cities</title>
+  <meta name="description" content="Click a city to see every town it is twinned with, and what each place is like.">
+  <!-- Overpass is an open typeface derived from Highway Gothic, the road-sign alphabet -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.css"
+        integrity="sha256-qx5w1Z7EBGW65+cDDaLzzPKBM/1QLmK9WY7vut/XpzI=" crossorigin="anonymous">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="map" role="application" aria-label="World map of twinned cities"></div>
+
+  <header id="bar">
+    <h1>Twinned With</h1>
+    <div id="search">
+      <input id="q" type="search" placeholder="Find a city" autocomplete="off" spellcheck="false"
+             role="combobox" aria-expanded="false" aria-controls="hits" aria-label="Find a city">
+      <ul id="hits" class="hits" role="listbox" hidden></ul>
+    </div>
+    <button id="random" type="button">Random<span> city</span></button>
+    <a id="other" class="button" href="graph.html">Graph</a>
+    <button id="toggle" type="button" aria-controls="panel" aria-expanded="false">Filter &amp; stats</button>
+  </header>
+
+  <div id="side" class="closed">
+    <div id="hint">
+      <div id="legend"></div>
+      <p id="graph-link"><a href="graph.html">See every connection as a graph</a></p>
+    </div>
+    <div id="panel">
+      <section id="filter" aria-labelledby="filter-title">
+        <div class="head">
+          <h2 id="filter-title">Twins per city: <output id="span"></output></h2>
+          <button id="reset" type="button" hidden>Show all</button>
+        </div>
+        <div class="range">
+          <div class="track"><i id="fill"></i></div>
+          <input id="lo" type="range" min="0" max="1000" step="any" aria-label="Fewest twins">
+          <input id="hi" type="range" min="0" max="1000" step="any" aria-label="Most twins">
+        </div>
+        <div id="ticks" aria-hidden="true"></div>
+        <p id="shown" role="status"></p>
+      </section>
+      <section id="stats">
+        <div role="tablist" aria-label="Statistics">
+          <button type="button" role="tab" id="tab-countries" aria-controls="page">Countries</button>
+          <button type="button" role="tab" id="tab-cities" aria-controls="page">Cities</button>
+          <button type="button" role="tab" id="tab-sep" aria-controls="sep">Separation</button>
+        </div>
+        <div role="tabpanel" id="page"></div>
+        <div role="tabpanel" id="sep" aria-labelledby="tab-sep" hidden>
+        </div>
+      </section>
+    </div>
+  </div>
+  <p id="notice" role="status" hidden></p>
+
+  <aside id="card" aria-live="polite" hidden></aside>
+
+  <noscript>This map needs JavaScript.</noscript>
+  <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.js"
+          integrity="sha256-RamwepGJzlYFTGIKlHzPQeKR5YyV6bYVM7dAqqZe5cs=" crossorigin="anonymous"></script>
+  <script src="data/cities.js"></script>
+  <script src="common.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

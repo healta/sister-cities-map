@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Twinned With: the graph of sister cities</title>
+  <meta name="description" content="Every current twinning in the world as one graph, and the groups of cities it connects.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.css"
+        integrity="sha256-qx5w1Z7EBGW65+cDDaLzzPKBM/1QLmK9WY7vut/XpzI=" crossorigin="anonymous">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="graph">
+  <div id="map" role="application" aria-label="Graph of twinned cities"></div>
+
+  <header id="bar">
+    <h1>Twinned With</h1>
+    <div id="search">
+      <input id="q" type="search" placeholder="Find a city" autocomplete="off" spellcheck="false"
+             role="combobox" aria-expanded="false" aria-controls="hits" aria-label="Find a city">
+      <ul id="hits" class="hits" role="listbox" hidden></ul>
+    </div>
+    <a id="other" class="button" href="index.html">Map</a>
+    <button id="toggle" type="button" aria-controls="panel" aria-expanded="false">Explore</button>
+  </header>
+
+  <div id="side" class="closed">
+    <div id="hint"></div>
+    <div id="panel">
+      <section>
+        <h2>Ring colour</h2>
+        <ul id="colours"></ul>
+        <p class="note">Dots show their country's flag. Zoom in to see it in the smaller ones.</p>
+      </section>
+      <section>
+        <div role="tablist" aria-label="What to look at">
+          <button type="button" role="tab" id="tab-grp" aria-controls="grp">Groups</button>
+          <button type="button" role="tab" id="tab-sep" aria-controls="sep">Separation</button>
+        </div>
+        <div role="tabpanel" id="grp" aria-labelledby="tab-grp">
+          <h3 id="groups-title">Groups of connected cities</h3>
+          <p class="note">Places in a group can all be reached from each other through twinnings. Between groups there is no link.</p>
+          <table id="sizes"><thead><tr><th scope="col">Places in the group</th><th scope="col">Groups</th></tr></thead><tbody></tbody></table>
+          <ol id="groups" aria-labelledby="groups-title"></ol>
+          <button id="more" type="button" class="plain"></button>
+        </div>
+        <div role="tabpanel" id="sep" aria-labelledby="tab-sep" hidden></div>
+      </section>
+    </div>
+  </div>
+  <p id="notice" role="status" hidden></p>
+
+  <aside id="card" aria-live="polite" hidden></aside>
+
+  <noscript>This graph needs JavaScript.</noscript>
+  <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.js"
+          integrity="sha256-RamwepGJzlYFTGIKlHzPQeKR5YyV6bYVM7dAqqZe5cs=" crossorigin="anonymous"></script>
+  <script src="data/cities.js"></script>
+  <script src="data/layout.js"></script>
+  <script src="common.js"></script>
+  <script src="graph.js"></script>
+</body>
+</html>
